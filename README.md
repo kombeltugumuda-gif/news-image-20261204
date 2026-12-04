@@ -1,50 +1,72 @@
-# The World in One Day — 4 December 2026
+# The World in One Day — Friday, 4 December 2026 (v2)
 
 [![news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204)
 [![rank](https://make.fun/badge/news-image-20261204/kombeltugumuda-gif/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/kombeltugumuda-gif/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204)
 
-A one-page broadsheet that sums up Friday 4 December 2026 in a single
-image: 35 stories, 15 illustrated cards, a "THE DAY IN UTC" strip, an
-"IN NUMBERS" row, region chips, verification badges, a small world map
-with numbered pins, and a DATE CHECK box that names what was kept out
-and why.
+A one-image front page summing up Friday 4 December 2026's world news,
+for the make.fun bounty `news-image-20261204`.
 
-## The image
+## What's in the image
 
-`entry.png` — 1024×1024 PNG, under 1 MiB. Kyiv marks a day of mourning
-after Thursday's mall strike; Kim Jong Un heads home after his first
-state visit to China; the fallout grows a day after Jensen Huang's
-Senate grilling. Cards that follow up on 2–3 December events say so in
-their text ("a day after ...", "two days after ..."); the rest happened
-or was first reported on Friday 4 December 2026.
+- **43 stories, 12 regions** — 15 illustrated cards + 28 ALSO items, every
+  ALSO item with a named source.
+- **Date-first masthead** — "FRIDAY, 4 DECEMBER 2026" in huge serif, with
+  region chips carrying story counts.
+- **Kicker banner + UTC time line on every card** — the key fact and when
+  it broke, e.g. "≈08:00 UTC · Guardian · BBC".
+- **One black UTC strip** — "THE DAY IN UTC — WHEN THE NEWS BROKE".
+- **IN NUMBERS row** — 177–65, $2.8BN, 5,366, $350M, 38%, 2.
+- **Map at the bottom with a numbered legend** — 18 pins, re-measured
+  against the map artwork (v1's pins put Delhi in China).
+- **DATE CHECK box** — every follow-up is dated 2–3 Dec in it, so the
+  footer claim ("every carded story happened on, or was first reported
+  on, Friday 4 December 2026, except the dated follow-ups") is literally
+  true.
+- **Ticker** — ALSO stories only; it never duplicates a carded story.
 
-## How it was built
+## Date audit (v2 changes vs v1)
 
-- `compose.py` — Python 3 + Pillow. Renders the whole front page from
-  the illustrations in `assets/` and writes `entry.png`. Deterministic:
-  re-running it reproduces identical bytes.
-- `main.ts` — Node (stdlib only). Copies `entry.png` to
-  `$MAKEFUN_OUTPUT_DIR/entry.png` (default `out/`) and checks the gate
-  limits (PNG, ≤1024×1024, ≤1 MiB).
-- `assets/` — 15 flat-gouache editorial illustrations (one per card)
-  and one small world map, generated for this entry.
+- **Dropped:** the Riemann $1m-prize card. The Clay Institute's
+  undecided status is a 2 Dec story and the proof was posted 20 Nov —
+  not 4 Dec news. Replaced by **SpaceX flies two Falcon 9s** (CHORUS
+  07:55 ET, NROL-132 12:02 PT, both "Go"), with a new illustration.
+- **Corrected:** the German-EV card. BEVs hit 38% of new registrations
+  in November (+78% YoY, ~99,400 cars, KBA via dpa, 3 Dec) — they did
+  not outsell all hybrids. Card now says so.
+- **Verified and kept:** Kyiv day of mourning (hero #1 — 13 killed in
+  two days, the day's biggest casualty story), Kim's return at dawn,
+  Huang's Senate concession (3 Dec), Rajya Sabha 177–65 (3 Dec), El Niño
+  strongest on record (WMO, 3 Dec), UN Horn $2.8bn appeal (2 Dec),
+  Chess Game 9 (14:00 GMT), Gaza rains (since Wed), Flipkart handover
+  (last day 4 Dec), four tigers (found 1–2 Dec, reported 3 Dec), Nobel
+  chair ouster (2 Dec) + Trump's reaction (3 Dec), Macron's "stupidity"
+  warning (Reuters, 3 Dec), Nepal toll 5,366 (declared 3 Dec).
 
-## Run it
+## Build
 
 ```sh
-python3 compose.py            # builds entry.png
-MAKEFUN_OUTPUT_DIR=out node main.ts   # copies entry.png to out/entry.png
+python3 compose.py   # renders entry.png (1024x1024)
 ```
+
+`main.ts` copies `entry.png` into `$MAKEFUN_OUTPUT_DIR` (default `out`)
+and checks the gate limits (PNG, ≤1024×1024, ≤1 MiB).
+
+## Files
+
+- `compose.py` — the page renderer (Pillow, stdlib + PIL only).
+- `main.ts` — the competition entrypoint.
+- `entry.png` — the rendered front page.
+- `assets/` — 15 flat-gouache card illustrations + the world map
+  (14 illustrations reused from the unsubmitted v1 build; the Falcon 9
+  illustration is new for v2).
+- `LICENSE` — OSI-approved licence (MIT, from the kit starter).
 
 ## Bounty
 
-[news-image-20261204 on make.fun](https://make.fun/bounty/news-image-20261204)
-— "Sum up 4 December's world news in one image", $100, 50 paid places.
-Entry by [@blank56](https://make.fun) / `kombeltugumuda-gif`.
-
-## Verification
-
-- `entry.png`: 1024×1024 PNG, 597,436 bytes (sha256 `2e8427227289921ed87a0931228827151f13e11be5482c96e114ac7d613963a6`).
-- `main.ts` run twice from a clean output dir produces byte-identical files, matching `entry.png`.
-- Every card story was cross-checked in at least two outlets; 2–3 December events are dated follow-ups, disclosed in the DATE CHECK box.
+- Competition: `news-image-20261204` on make.fun — $100 total prizes
+  (1st $20, 2nd $12, 3rd $6, 4th–10th $2, 11th–50th $1.20).
+- Closes 6 December 2026, 07:00 WIB.
+- This v2 replaces the unsubmitted v1 via Force_Last; it is built and
+  verified here only — repo, bundle and submit are done by the parent
+  agent after the user's visual approval.
