@@ -42,3 +42,9 @@ MAKEFUN_OUTPUT_DIR=out node main.ts   # copies entry.png to out/entry.png
 [news-image-20261204 on make.fun](https://make.fun/bounty/news-image-20261204)
 — "Sum up 4 December's world news in one image", $100, 50 paid places.
 Entry by [@blank56](https://make.fun) / `kombeltugumuda-gif`.
+
+## Verification
+
+- `entry.png`: 1024×1024 PNG, 597,436 bytes (sha256 `2e8427227289921ed87a0931228827151f13e11be5482c96e114ac7d613963a6`).
+- `main.ts` run twice from a clean output dir produces byte-identical files, matching `entry.png`.
+- Every card story was cross-checked in at least two outlets; 2–3 December events are dated follow-ups, disclosed in the DATE CHECK box.
