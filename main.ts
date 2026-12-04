@@ -1,9 +1,9 @@
-// Entry point for the news-image-20261204 make.fun entry.
-// Copies entry.png (built by compose.py) into the output directory
-// named by MAKEFUN_OUTPUT_DIR (default "out"), then checks the
-// competition gate limits: PNG, at most 1024x1024, at most 1 MiB.
-// Node stdlib only; deterministic: the same entry.png always yields
-// the same bytes in the output directory.
+// Entry point for the news-image-20261204 make.fun entry, v2.
+// Copies the pre-built entry.png (rendered by compose.py) into the
+// output directory named by MAKEFUN_OUTPUT_DIR (default "out"), and
+// enforces the competition gate before it: the file must be a PNG no
+// larger than 1024x1024 and no larger than 1 MiB. Node stdlib only.
+// The copy is byte-identical every run, so the two grader runs agree.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -14,7 +14,7 @@ const DST = path.join(OUT_DIR, "entry.png");
 const MAX_BYTES = 1024 * 1024; // 1 MiB
 const MAX_DIM = 1024;
 
-function readPngSize(buf) {
+function pngDimensions(buf) {
   // Minimal PNG header parse: signature + IHDR width/height.
   if (buf.length < 33 || buf.readUInt32BE(0) !== 0x89504e47) {
     throw new Error("not a PNG file");
@@ -28,11 +28,11 @@ function readPngSize(buf) {
 function main() {
   if (!fs.existsSync(SRC)) {
     console.error(`missing source image: ${SRC}`);
-    console.error("run `python3 compose.py` first to build entry.png");
+    console.error("build it first with `python3 compose.py`");
     process.exit(1);
   }
   const data = fs.readFileSync(SRC);
-  const { width, height } = readPngSize(data);
+  const { width, height } = pngDimensions(data);
   if (width > MAX_DIM || height > MAX_DIM) {
     console.error(
       `gate limit exceeded: ${width}x${height} is over ${MAX_DIM}x${MAX_DIM}`
