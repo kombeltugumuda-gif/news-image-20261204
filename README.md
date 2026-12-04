@@ -70,3 +70,7 @@ and checks the gate limits (PNG, ≤1024×1024, ≤1 MiB).
 - This v2 replaces the unsubmitted v1 via Force_Last; it is built and
   verified here only — repo, bundle and submit are done by the parent
   agent after the user's visual approval.
+
+## Submission
+
+Entry by [@blank56](https://make.fun/u/blank56) — v2 revision, submitted after the user's visual approval in chat.
